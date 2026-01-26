@@ -1,0 +1,119 @@
+project_root: /home/mohsen/work/yorku/
+paths:
+  processed_dataset_dir: datasets/PANCAN/gene_expression_RNAseq/processed/ # This is the directory where processed datasets will be saved
+
+  gene_mapping: datasets/PANCAN/gene_expression_RNAseq/ID_gene_mapping.tsv # This is the gene mapping file that maps ENSG IDs to gene names
+
+  tfidf_dataset: datasets/PANCAN/gene_expression_RNAseq/processed/tfidf_tpm.tsv # This is the TF-IDF matrix computed from `expected_count_qc_filtered_common` dataset
+  zscore_dataset: datasets/PANCAN/gene_expression_RNAseq/processed/zscore_norm.tsv # This is the Z-score normalized matrix computed from `batch_norm_qc_filtered_common` dataset
+
+  gene_cluster_mapping: datasets/PANCAN/gene_expression_RNAseq/processed/gene_cluster_mapping.tsv # This is the gene cluster mapping file that maps genes to clusters computed from `batch_norm_qc_filtered_common` dataset
+  
+  cancer_type:
+    cancer_type_raw: datasets/PANCAN/classification/TCGA_phenotype.tsv # This is the raw cancer type dataset
+    cancer_type_common_samples: datasets/PANCAN/classification/cancer_type_common_samples.tsv # This is the file that contains common samples across all cancer types, computed from `expected_count_qc_filtered_common` dataset    
+    cancer_type_common_samples_numeric: datasets/PANCAN/classification/cancer_type_common_samples_numeric.tsv # This is the file that contains common samples across all cancer types with numeric cancer type labels    
+    cancer_type_common_samples_numeric_subsamples: datasets/PANCAN/classification/cancer_type_common_samples_numeric_subsamples.tsv # This is the file that contains common samples across all cancer types with numeric cancer type labels and subsamples, with 10 per cancer class
+    cancer_type_common_samples_numeric_filtered: datasets/PANCAN/classification/cancer_type_common_samples_numeric_filtered.tsv # This is the file that contains common samples across all cancer types with numeric cancer type labels and filtered samples, based on the existing embbiddings
+
+    cancer_type_train: datasets/PANCAN/gene_expression_RNAseq/cancer_type/cancer_type_train.txt # This is the train split of the cancer type dataset
+    cancer_type_val: datasets/PANCAN/gene_expression_RNAseq/cancer_type/cancer_type_val.txt # This is the validation split of the cancer type dataset
+    cancer_type_test: datasets/PANCAN/gene_expression_RNAseq/cancer_type/cancer_type_test.txt # This is the test split of the cancer type dataset
+
+
+  gene_passage:
+    gene_passage_id_splited_dir: datasets/PANCAN/gene_expression_RNAseq/passages_with_sampleID_512/splited/ # This is the directory where the gene passage dataset will be saved after splitting by sample ID
+    gene_passage_dataset_dir: datasets/PANCAN/gene_expression_RNAseq/passages_with_sampleID_512/ # This is the directory where the gene passage dataset will be saved
+    gene_passage_dataset: datasets/PANCAN/gene_expression_RNAseq/passages_with_sampleID_512/gene_passage.txt # This is the gene passage text `sample: gene1 gen2 ...` computed from `tfidf` dataset
+    gene_passage_text_dataset: datasets/PANCAN/gene_expression_RNAseq/passages_with_sampleID_512/gene_passage_text.txt # This is the gene passage text `gene1 gen2 ...` computed from `tfidf` dataset 'sample deleted'
+    
+    gene_passage_train: datasets/PANCAN/gene_expression_RNAseq/passages_with_sampleID_512/gene_passage_train.txt # This is the train split of the gene passage dataset
+    gene_passage_train_chunked: datasets/PANCAN/gene_expression_RNAseq/passages_with_sampleID_512/gene_passage_train_chunked.txt # This is the chunked (512 with 256 overlappoing) train split of the gene passage dataset
+    
+    gene_passage_val: datasets/PANCAN/gene_expression_RNAseq/passages_with_sampleID_512/gene_passage_val.txt # This is the validation split of the gene passage dataset
+    gene_passage_val_chunked: datasets/PANCAN/gene_expression_RNAseq/passages_with_sampleID_512/gene_passage_val_chunked.txt # This is the chunked (512 with 256 overlapping) validation split of the gene passage dataset
+    
+    gene_passage_test: datasets/PANCAN/gene_expression_RNAseq/passages_with_sampleID_512/gene_passage_test.txt # This is the test split of the gene passage dataset
+    gene_passage_test_chunked: datasets/PANCAN/gene_expression_RNAseq/passages_with_sampleID_512/gene_passage_test_chunked.txt # This is the chunked (512 with 256 overlapping) test split of the gene passage dataset
+
+  word_level_tokenizer: datasets/PANCAN/gene_expression_RNAseq/tokenization/wordlevel-tokenizer.json # This is the word-level tokenizer trained on the gene sequences
+  bert_tokenizer: datasets/PANCAN/gene_expression_RNAseq/tokenization/bert-tokenizer/ # This is the directory where the BERT tokenizer will be saved
+
+  batch_norm: datasets/PANCAN/gene_expression_RNAseq/batch_norm.tsv #`` This is the original batch normalized data
+  batch_norm_dropna: datasets/PANCAN/gene_expression_RNAseq/processed/batch_norm_dropna.tsv # This is the batch normalized data with NaN values dropped
+  batch_norm_qc_filtered : datasets/PANCAN/gene_expression_RNAseq/processed/batch_norm_qc_filtered.tsv # This is the batch normalized data with QC filtering applied
+  batch_norm_qc_filtered_common: datasets/PANCAN/gene_expression_RNAseq/processed/batch_norm_qc_filtered_common.tsv # This is the batch normalized data with common genes and samples across all datasets
+  
+
+  expected_count: datasets/PANCAN/gene_expression_RNAseq/expected_count.tsv # This is the original expected count data
+  expected_count_dropna: datasets/PANCAN/gene_expression_RNAseq/processed/expected_count_dropna.tsv # This is the expected count data with NaN values dropped
+  expected_count_qc_filtered_ENSGID: datasets/PANCAN/gene_expression_RNAseq/expected_count_qc_filtered_ENSGID.tsv # This is the expected count data with QC filtering applied, with ENSG IDs
+  expected_count_qc_filtered: datasets/PANCAN/gene_expression_RNAseq/processed/expected_count_qc_filtered.tsv # This is the expected count data with QC filtering applied
+  expected_count_qc_filtered_common: datasets/PANCAN/gene_expression_RNAseq/processed/expected_count_qc_filtered_common.tsv # This is the expected count data with common genes and samples across all datasets
+
+  gene_fpkm: datasets/PANCAN/gene_expression_RNAseq/gene_fpkm.tsv # This is the original FPKM data
+  gene_fpkm_dropna: datasets/PANCAN/gene_expression_RNAseq/processed/gene_fpkm_dropna.tsv # This is the FPKM data with NaN values dropped
+  gene_fpkm_qc_filtered_ENSGID: datasets/PANCAN/gene_expression_RNAseq/gene_fpkm_qc_filtered_ENSGID.tsv # This is the FPKM data with QC filtering applied, with ENSG IDs
+  gene_fpkm_qc_filtered: datasets/PANCAN/gene_expression_RNAseq/processed/gene_fpkm_qc_filtered.tsv # This is the FPKM data with QC filtering applied
+  gene_fpkm_qc_filtered_common: datasets/PANCAN/gene_expression_RNAseq/processed/gene_fpkm_qc_filtered_common.tsv # This is the FPKM data with common genes and samples across all datasets
+
+  gene_norm_count: datasets/PANCAN/gene_expression_RNAseq/gene_norm_count.tsv # This is the original normalized count data
+  gene_norm_count_dropna: datasets/PANCAN/gene_expression_RNAseq/processed/gene_norm_count_dropna.tsv  # This is the normalized count data with NaN values dropped
+  gene_norm_count_qc_filtered: datasets/PANCAN/gene_expression_RNAseq/processed/gene_norm_count_qc_filtered.tsv # This is the normalized count data with QC filtering applied
+  gene_norm_count_qc_filtered_common: datasets/PANCAN/gene_expression_RNAseq/processed/gene_norm_count_qc_filtered_common.tsv # This is the normalized count data with common genes and samples across all datasets
+
+  gene_tpm: datasets/PANCAN/gene_expression_RNAseq/gene_tpm.tsv # This is the original TPM data
+  gene_tpm_dropna: datasets/PANCAN/gene_expression_RNAseq/processed/gene_tpm_dropna.tsv # This is the TPM data with NaN values dropped
+  gene_tpm_qc_filtered_ENSGID: datasets/PANCAN/gene_expression_RNAseq/gene_tpm_qc_filtered_ENSGID.tsv # This is the TPM data with QC filtering applied, with ENSG IDs
+  gene_tpm_qc_filtered: datasets/PANCAN/gene_expression_RNAseq/processed/gene_tpm_qc_filtered.tsv  # This is the TPM data with QC filtering applied
+  gene_tpm_qc_filtered_common: datasets/PANCAN/gene_expression_RNAseq/processed/gene_tpm_qc_filtered_common.tsv # This is the TPM data with common genes and samples across all datasets
+
+  figures: bulkGeneFormer/figures/ # This is the directory where figures will be saved
+  
+  gene_clusters: datasets/PANCAN/gene_expression_RNAseq/processed/gene_clusters_k100.tsv # We are currently assuming that 100 is the optimal number of clusters
+
+  gene_expression_tensor: datasets/PANCAN/gene_expression_RNAseq/processed/gene_expression_tensor.pt # This is the tensor of gene expression data, shape (num_genes, num_samples, num_datasets)
+  
+  embeddings: 'datasets/embeddings/cls' # This is the directory where the embeddings are saved
+
+  pretrained_mlm_model: bulkGeneFormer/bulkGeneFormer/weights/bulkGeneFormer_pretrain_v2/checkpoints/checkpoint-486544/ # This is the directory where the pretrained MLM model is saved
+
+
+gene_qc:
+  min_median_expr: 0.1  # Gene must be expressed in at least 10% of samples
+  min_variance_quantile: 0.1  # Remove bottom 10% of genes by variance
+
+gene_passage:
+  expression_threshold: 0 # Minimum expression threshold for a gene to be considered in the passage matrix
+  chunk_size: 2048  # Number of words per chunk
+  stride_length: 1000  # Number of words to stride over when creating chunks
+  test_size: 0.1  # Proportion of the data to use for the test set
+  val_size: 0.1  # Proportion of the data to use for the validation set
+  random_state: 42  # Random seed for reproducibility
+  include_sample_id: True  # Whether to include sample ID in the chunked passages_with_sampleID_512, if True, the output will be `sample_id: gene1 gene2 ...`
+  
+
+tokenizer:
+  word_level:
+    vocab_size: 30000  # Size of the vocabulary for the word-level tokenizer
+    min_frequency: 5  # Minimum frequency of a token to be included in the vocabulary
+    special_tokens: ["[PAD]", "[UNK]", "[CLS]", "[SEP]", "[MASK]"]  # Special tokens for the tokenizer you could add more if needed but these tokens are essential for BERT-like models
+
+
+
+training:
+  model_name: bulkGeneFormer_feature_512 # Name of the model to be trained
+  version: vTest # Version of the model, can be used to differentiate between different training runs
+
+  output_base: bulkGeneFormer/weights # Base directory where the model weights will be saved
+  checkpoint_dir: ${training.output_base}/${training.model_name}_${training.version}/checkpoints # Directory where model checkpoints will be saved this is the place holder and `construct_training_paths` will replace it with the actual path
+  final_model_dir: ${training.output_base}/${training.model_name}_${training.version}/final_model # Directory where the final model will be saved this is the place holder and `construct_training_paths` will replace it with the actual path
+ 
+  num_epochs: 500 # Number of epochs to train the model
+  batch_size: 32 # Batch size for training
+  learning_rate: 5e-5 # Learning rate for the optimizer
+  logging_steps: 10 # Number of steps between logging training metrics
+  save_steps: 100 # Number of steps between saving model checkpoints
+  save_total_limit: 1 # Maximum number of checkpoints to keep, older checkpoints will be deleted
+  max_length: 512 # Maximum sequence length for the input data, this is the maximum number of tokens in a sequence.
+  mlm_probability: 0.15 # Probability of masking a token for MLM training

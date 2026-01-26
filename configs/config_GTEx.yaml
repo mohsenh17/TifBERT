@@ -1,0 +1,67 @@
+project_root: /home/mohsen/work/yorku/
+paths:
+  raw_gene_expected_count: datasets/GTEx/GTEx_Analysis_v10_RSEMv1.3.3_transcripts_expected_count.txt # Path to the raw gene expected count matrix
+  clean_gene_expected_count: datasets/GTEx/cleaned_GTEx_expected_count.tsv # Output path for cleaned gene expected count matrix
+  expected_count_hugo_vocab: datasets/GTEx/cleaned_GTEx_expected_count_hugo_vocab.tsv # Output path for gene expected count matrix with HUGO gene names and vocabulary filtering
+  expected_count_filtered: datasets/GTEx/cleaned_GTEx_expected_count_filtered.tsv # Final gene selection: Output path for gene expected count matrix with filtering applied
+
+  tfidf_dataset: datasets/GTEx/tfidf_dataset.tsv # Output path for the gene TF-IDF dataset
+
+  gene_mapping: datasets/PANCAN/gene_expression_RNAseq/ID_gene_mapping.tsv # This is the gene mapping file that maps ENSG IDs to gene names
+
+  expected_count_hugo: datasets/GTEx/cleaned_GTEx_expected_count_hugo.tsv # Output path for gene expected count matrix with HUGO gene names
+  
+  word_level_tokenizer: datasets/PANCAN/gene_expression_RNAseq/tokenization/wordlevel-tokenizer.json # This is the word-level tokenizer trained on the gene sequences
+
+  gene_passage_dataset: datasets/GTEx/gene_passage.txt # Output path for the gene passage dataset
+  gene_passage_sample: datasets/GTEx/gene_passage_sample.txt # Output path for the gene passage dataset
+  
+  gene_passage_chunked: datasets/GTEx/gene_passage_chunked.txt # Output path for the chunked gene passage dataset
+  gene_passage_sample_chunked: datasets/GTEx/gene_passage_sample_chunked.txt # Output path for the chunked gene passage dataset
+
+  gene_expression_tensor: datasets/GTEx/gene_expression_tensor.pt # Output path for the gene expression tensor
+
+  bert_tokenizer: datasets/PANCAN/gene_expression_RNAseq/tokenization/bert-tokenizer/ # This is the directory where the BERT tokenizer will be saved
+
+  sample_attributes: datasets/GTEx/GTEx_Analysis_v10_Annotations_SampleAttributesDS.txt # Path to the GTEx sample attributes file
+  sample_tissue: datasets/GTEx/GTEx_Analysis_v10_Annotations_SampleTissueDS.txt # Path to the GTEx sample tissue file
+
+
+gene_qc:
+  min_median_expr: 0.1  # Gene must be expressed in at least 10% of samples
+  min_variance_quantile: 0.1  # Remove bottom 10% of genes by variance
+
+gene_passage:
+  expression_threshold: 0 # Minimum expression threshold for a gene to be considered in the passage matrix
+  chunk_size: 512  # Number of words per chunk
+  stride_length: 256  # Number of words to stride over when creating chunks
+  test_size: 0.1  # Proportion of the data to use for the test set
+  val_size: 0.1  # Proportion of the data to use for the validation set
+  random_state: 42  # Random seed for reproducibility
+  include_sample_id: True  # Whether to include sample ID in the chunked passages_with_sampleID_512, if True, the output will be `sample_id: gene1 gene2 ...`
+  
+
+tokenizer:
+  word_level:
+    vocab_size: 30000  # Size of the vocabulary for the word-level tokenizer
+    min_frequency: 5  # Minimum frequency of a token to be included in the vocabulary
+    special_tokens: ["[PAD]", "[UNK]", "[CLS]", "[SEP]", "[MASK]"]  # Special tokens for the tokenizer you could add more if needed but these tokens are essential for BERT-like models
+
+
+
+training:
+  model_name: bulkGeneFormer_feature_512 # Name of the model to be trained
+  version: vTest # Version of the model, can be used to differentiate between different training runs
+
+  output_base: bulkGeneFormer/weights # Base directory where the model weights will be saved
+  checkpoint_dir: ${training.output_base}/${training.model_name}_${training.version}/checkpoints # Directory where model checkpoints will be saved this is the place holder and `construct_training_paths` will replace it with the actual path
+  final_model_dir: ${training.output_base}/${training.model_name}_${training.version}/final_model # Directory where the final model will be saved this is the place holder and `construct_training_paths` will replace it with the actual path
+ 
+  num_epochs: 500 # Number of epochs to train the model
+  batch_size: 32 # Batch size for training
+  learning_rate: 5e-5 # Learning rate for the optimizer
+  logging_steps: 10 # Number of steps between logging training metrics
+  save_steps: 100 # Number of steps between saving model checkpoints
+  save_total_limit: 1 # Maximum number of checkpoints to keep, older checkpoints will be deleted
+  max_length: 512 # Maximum sequence length for the input data, this is the maximum number of tokens in a sequence.
+  mlm_probability: 0.15 # Probability of masking a token for MLM training
