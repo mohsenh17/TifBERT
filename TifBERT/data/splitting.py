@@ -3,6 +3,90 @@ import os
 import pandas as pd
 from pathlib import Path
 
+
+from pathlib import Path
+from typing import Union
+import numpy as np
+import pandas as pd
+
+
+def split_expression_tsv(
+        input_tsv: Union[str, Path],
+        out_dir: Union[str, Path] = "outputs/splits",
+        train_frac: float = 0.9,
+        val_frac: float = 0.05,
+        test_frac: float = 0.05,
+        seed: int = 42,
+        ) -> None:
+    """
+    Split a gene expression TSV file into train, validation, and test sets
+    by samples.
+
+    The input file is expected to be a tab-separated matrix with genes as rows
+    and samples as columns, where the first column contains gene identifiers
+    and the header row contains sample IDs. Splitting is performed along the
+    sample axis to avoid information leakage between splits.
+
+    Parameters
+    ----------
+    input_tsv : str or pathlib.Path
+        Path to the input expression TSV file (genes × samples).
+    out_dir : str or pathlib.Path, optional
+        Output directory where the split TSV files will be saved.
+    train_frac : float, optional
+        Fraction of samples assigned to the training set.
+    val_frac : float, optional
+        Fraction of samples assigned to the validation set.
+    test_frac : float, optional
+        Fraction of samples assigned to the test set.
+    seed : int, optional
+        Random seed for reproducible splitting.
+
+    Returns
+    -------
+    None
+        The function writes `train.tsv`, `val.tsv`, and `test.tsv` to disk.
+
+    Raises
+    ------
+    AssertionError
+        If the provided split fractions do not sum to 1.0.
+    """
+
+    assert abs(train_frac + val_frac + test_frac - 1.0) < 1e-6, (
+        "train_frac, val_frac, and test_frac must sum to 1.0"
+    )
+
+    out_dir = Path(out_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+
+    # Load expression matrix (genes × samples)
+    df: pd.DataFrame = pd.read_csv(input_tsv, sep="\t", index_col=0)
+
+    # Extract and shuffle sample IDs
+    samples: np.ndarray = df.columns.to_numpy()
+    rng: np.random.Generator = np.random.default_rng(seed)
+    rng.shuffle(samples)
+
+    # Determine split sizes
+    n_samples: int = len(samples)
+    n_train: int = int(train_frac * n_samples)
+    n_val: int = int(val_frac * n_samples)
+
+    train_samples = samples[:n_train]
+    val_samples = samples[n_train : n_train + n_val]
+    test_samples = samples[n_train + n_val :]
+
+    # Save splits
+    df[train_samples].to_csv(out_dir / "train.tsv", sep="\t")
+    df[val_samples].to_csv(out_dir / "val.tsv", sep="\t")
+    df[test_samples].to_csv(out_dir / "test.tsv", sep="\t")
+
+    print(f"Train samples: {len(train_samples)}")
+    print(f"Val samples:   {len(val_samples)}")
+    print(f"Test samples:  {len(test_samples)}")
+
+
 def dataset_split_and_save_to_dir(input_path: str, 
                                   test_size: float = 0.1,
                                   val_size: float = 0.1,
