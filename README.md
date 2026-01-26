@@ -116,6 +116,7 @@ Checkpoints are saved automatically to the output directory specified in the con
 
 The pretrained model can be fine-tuned to estimate continuous gene-level expression values.
 
+```bash
 python TifBERT/inference/bert_feature_prediction.py \
   --config configs/config_feature.yaml \
-
+```
