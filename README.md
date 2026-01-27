@@ -67,7 +67,7 @@ Model inference and evaluation pipelines.
 
 #### `eval/`
 Quantitative and qualitative evaluation of learned representations, including:
-- Manifold visualizations (UMAP, t-SNE, PCA, PaCMAP)
+- Manifold visualizations (UMAP, t-SNE, PCA)
 - Centroid and Procrustes alignment analyses
 - Pearson correlation and variance analyses
 - Permutation and gene-order sensitivity studies
@@ -94,7 +94,7 @@ These scripts are intended to be run independently and are not required during m
 ## Usage
 ### Pretraining (Masked Language Modeling)
 
-The transformer is pretrained using a masked gene modeling objective. (We use slurm configurations to run this on cluster here we sho a simple way to to train in python)
+The transformer is pretrained using a masked gene modeling objective. (We use slurm configurations to run this on cluster here we show a simple way to to train in python)
 
 ```bash
 python TifBERT/train/pretrain_bert.py \
