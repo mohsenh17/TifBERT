@@ -1,0 +1,33 @@
+project_root: /home/mohsen/work/yorku/
+paths:
+  checkpoint_dir: bulkGeneFormer/bulkGeneFormer/down_stream/cancer_type/checkpoints/cls-transformer
+  log_dir: bulkGeneFormer/bulkGeneFormer/down_stream/cancer_type/training/logs
+  embeddings:
+    train: datasets/embeddings/train
+    val: datasets/embeddings/val
+    test: datasets/embeddings/test
+  expression:
+    train: datasets/PANCAN/cancer_type/train.tsv
+    val: datasets/PANCAN/cancer_type/val.tsv
+    test: datasets/PANCAN/cancer_type/test.tsv
+    labels: datasets/PANCAN/cancer_type/cancer_type_common_samples_numeric.tsv
+
+classifier:
+  num_epochs: 100 # Number of epochs to train the model
+  batch_size: 32 # Batch size for training
+  learning_rate: 0.0005 # Learning rate for the optimizer
+  num_classes: 33 # Number of classes for classification
+  embedding_dim: 768 # Dimensionality of the input embeddings
+  hidden_dims: [512, 256] # Hidden dimensions for the classifier
+  dropout: 0.1 # Dropout rate for regularization
+  aggregation: transformer # Aggregation method for combining embeddings [mean, max, attention, transformer]
+  use_cls: True # Whether to use CLS token representation
+  use_mean: false # Whether to use mean pooling for combining embeddings
+  rf_n_estimators: 50   # optional, default 500
+  rf_n_jobs: -1          # optional, default all cores
+
+prediction:
+  checkpoint_path: /home/mohsen/work/yorku/bulkGeneFormer/bulkGeneFormer/down_stream/cancer_type/checkpoints/cls-transformer/best_checkpoint.pt
+  output_dir: /home/mohsen/work/yorku/bulkGeneFormer/bulkGeneFormer/down_stream/cancer_type/results/cls-transformer
+  batch_size: 48 # Batch size for prediction
+  num_workers: 4 # Number of workers for data loading
