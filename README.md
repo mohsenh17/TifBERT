@@ -9,6 +9,7 @@ This repository implements **TifBERT**, a transformer-based framework for learni
 ├── TifBERT/                # Core library
 │   ├── config/             # Configuration loading utilities
 │   ├── data/               # Data cleaning, preprocessing, splitting, and transformations
+│   ├── data/               # All down stream task train, test and eval
 │   ├── eval/               # Evaluation and visualization modules
 │   ├── inference/          # Inference and downstream evaluation pipelines
 │   ├── model/              # Model architectures and dataset definitions
