@@ -1,0 +1,39 @@
+project_root: /home/mohsen/work/yorku/
+paths:
+  checkpoint_dir: bulkGeneFormer/bulkGeneFormer/down_stream/survival/checkpoints/zscore/cls-attention-OS
+  log_dir: bulkGeneFormer/bulkGeneFormer/down_stream/survival/training/logs
+  survival_train_manifest: datasets/PANCAN/survival/survival_train_manifest.json
+  survival_val_manifest: datasets/PANCAN/survival/survival_val_manifest.json
+  survival_test_manifest: datasets/PANCAN/survival/survival_test_manifest.json
+  expression:
+    train: datasets/PANCAN/cancer_type/train.tsv
+    val: datasets/PANCAN/cancer_type/val.tsv
+    test: datasets/PANCAN/cancer_type/test.tsv
+  
+  
+  embeddings:
+    train: datasets/embeddings/512_zscore/train
+    val: datasets/embeddings/512_zscore/val
+    test: datasets/embeddings/512_zscore/test
+
+classifier:
+  endpoint: OS # OS | OS | OS | OS
+  cox_pca_components: 100
+  cox_penalizer: 0.1
+  num_epochs: 100 # Number of epochs to train the model
+  batch_size: 32 # Batch size for training
+  learning_rate: 0.0005 # Learning rate for the optimizer
+  embedding_dim: 512 # Dimensionality of the input embeddings
+  hidden_dims: [512, 256] # Hidden dimensions for the classifier
+  dropout: 0.1 # Dropout rate for regularization
+  aggregation: attention # Aggregation method for combining embeddings [mean, max, attention, transformer]
+  use_cls: false # Whether to use CLS token representation
+  use_mean: true # Whether to use mean pooling for combining embeddings
+
+prediction:
+  checkpoint_path: /home/mohsen/work/yorku/bulkGeneFormer/bulkGeneFormer/down_stream/survival/checkpoints/zscore/cls-attention-OS/best_checkpoint.pt
+  output_dir: /home/mohsen/work/yorku/bulkGeneFormer/bulkGeneFormer/down_stream/survival/results/zscore/cls-attention-OS
+  batch_size: 48 # Batch size for prediction
+  num_workers: 4 # Number of workers for data loading
+
+  
