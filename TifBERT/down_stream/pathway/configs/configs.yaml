@@ -1,0 +1,30 @@
+project_root: /home/mohsen/work/yorku/
+paths:
+  checkpoint_dir: bulkGeneFormer/bulkGeneFormer/down_stream/pathway/checkpoints/cls-attention
+  log_dir: bulkGeneFormer/bulkGeneFormer/down_stream/pathway/training/logs
+  pathway_targets: datasets/PANCAN/pathway/Zscore_1387.pt
+  
+  embeddings:
+    train: datasets/embeddings/train
+    val: datasets/embeddings/val
+    test: datasets/embeddings/test
+
+classifier:
+  num_pathways: 1387
+  num_epochs: 100 # Number of epochs to train the model
+  batch_size: 32 # Batch size for training
+  learning_rate: 0.0005 # Learning rate for the optimizer
+  embedding_dim: 768 # Dimensionality of the input embeddings
+  hidden_dims: [512, 256] # Hidden dimensions for the classifier
+  dropout: 0.1 # Dropout rate for regularization
+  aggregation: attention # Aggregation method for combining embeddings [mean, max, attention, transformer]
+  use_cls: false # Whether to use CLS token representation
+  use_mean: true # Whether to use mean pooling for combining embeddings
+
+prediction:
+  checkpoint_path: /home/mohsen/work/yorku/bulkGeneFormer/bulkGeneFormer/down_stream/pathway/checkpoints/cls-attention/best_checkpoint.pt
+  output_dir: /home/mohsen/work/yorku/bulkGeneFormer/bulkGeneFormer/down_stream/pathway/results/cls-attention
+  batch_size: 48 # Batch size for prediction
+  num_workers: 4 # Number of workers for data loading
+
+  
