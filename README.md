@@ -124,8 +124,12 @@ python TifBERT/inference/bert_feature_prediction.py \
   --config configs/config_feature.yaml \
 ```
 
-Data Availability
+### Data Availability
 
 The dataset and associated files are available on Google Drive:
 
 [https://drive.google.com/drive/folders/1f2HsfaDCi5aMaE6l--bC5Avsf02BE_Ul?usp=drive_link](https://drive.google.com/drive/folders/1f2HsfaDCi5aMaE6l--bC5Avsf02BE_Ul?usp=drive_link)
+
+
+### Baseline analysis
+The code implementing the alternative architectures used for baseline analysis and comparative evaluation is available in the TifBERT Baseline repository. https://github.com/mohsenh17/TifBERT_baseLine
