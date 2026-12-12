@@ -118,6 +118,14 @@ Checkpoints are saved automatically to the output directory specified in the con
 The pretrained model can be fine-tuned to estimate continuous gene-level expression values.
 
 ```bash
+
+
 python TifBERT/inference/bert_feature_prediction.py \
   --config configs/config_feature.yaml \
 ```
+
+Data Availability
+
+The dataset and associated files are available on Google Drive:
+
+[https://drive.google.com/drive/folders/1f2HsfaDCi5aMaE6l--bC5Avsf02BE_Ul?usp=drive_link](https://drive.google.com/drive/folders/1f2HsfaDCi5aMaE6l--bC5Avsf02BE_Ul?usp=drive_link)
